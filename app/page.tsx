@@ -4,7 +4,6 @@ import Particles from "./components/particles";
 
 const links = [
 	{ label: "GitHub", href: "https://github.com/mtm-x" },
-	{ label: "LinkedIn", href: "https://www.linkedin.com/in/mtm-x" },
 	{ label: "Email", href: "mailto:devthamaraimanalan.m@gmail.com" },
 	{ label: "Discord (mtm_xx)", href: "https://discordapp.com/users/mtm-xx" },
 ];
@@ -42,16 +41,15 @@ export default function Home() {
 						</Link>
 					))}
 				</div>
-				<div className="z-20 mt-8 animate-fade-in">
+				<div className="z-20 mt-6">
 					<a
 						href="https://thamarai.me"
 						target="_blank"
 						rel="noreferrer"
-						className="group relative inline-flex items-center gap-2 px-2 py-3 text-sm italic text-zinc-500 transition-colors duration-300 hover:text-zinc-200"
+						className="group inline-flex items-center gap-2 font-serif italic text-xl tracking-wide text-zinc-400 transition-colors duration-300 hover:text-zinc-100"
 					>
-						check out my photos
-						<ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-						<span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-zinc-300 transition-transform duration-300 group-hover:scale-x-100" />
+						<span>Photography</span>
+						<ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-100" />
 					</a>
 				</div>
 			</div>
