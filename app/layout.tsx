@@ -1,7 +1,6 @@
 import "../global.css";
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
-import LocalFont from "next/font/local";
+import { Google_Sans, Instrument_Serif } from "next/font/google";
 import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
@@ -37,9 +36,10 @@ export const metadata: Metadata = {
 	},
 };
 
-const inter = Inter({
+const googleSans = Google_Sans({
 	subsets: ["latin"],
-	variable: "--font-inter",
+	weight: ["400", "500", "600", "700"],
+	variable: "--font-google-sans",
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -47,11 +47,6 @@ const instrumentSerif = Instrument_Serif({
 	weight: "400",
 	style: "italic",
 	variable: "--font-serif",
-});
-
-const calSans = LocalFont({
-	src: "../public/fonts/CalSans-SemiBold.ttf",
-	variable: "--font-calsans",
 });
 
 export default function RootLayout({
@@ -62,20 +57,20 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={[
-				inter.variable,
-				calSans.variable,
-				instrumentSerif.variable,
-			].join(" ")}
+			className={[googleSans.variable, instrumentSerif.variable].join(" ")}
 		>
 			<head>
 				<Analytics />
+				<script
+					// Pre-hydration scroll progress fallback for browsers without CSS animation-timeline: scroll()
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: static inline scroll progress polyfill
+					dangerouslySetInnerHTML={{
+						__html:
+							"(()=>{try{if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'))return;const r=document.documentElement;let f=0;const u=()=>{f=0;const m=Math.max(r.scrollHeight-window.innerHeight,1);const y=window.scrollY||r.scrollTop||0;const p=Math.min(Math.max(y/m,0),1);r.style.setProperty('--sp',p.toFixed(4));};const s=()=>{if(!f)f=requestAnimationFrame(u);};u();document.addEventListener('DOMContentLoaded',u,{once:true});addEventListener('scroll',s,{passive:true});addEventListener('touchmove',s,{passive:true});addEventListener('resize',u,{passive:true});addEventListener('load',u,{passive:true});addEventListener('pageshow',u,{passive:true});}catch(e){}})();",
+					}}
+				/>
 			</head>
-			<body
-				className={`bg-black ${
-					process.env.NODE_ENV === "development" ? "debug-screens" : ""
-				}`}
-			>
+			<body className="bg-black font-sans text-[#e6e6e3] antialiased selection:bg-white/20 selection:text-white">
 				{children}
 			</body>
 		</html>

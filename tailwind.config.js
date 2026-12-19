@@ -29,8 +29,8 @@ module.exports = {
 				},
 			},
 			fontFamily: {
-				sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
-				display: ["var(--font-calsans)"],
+				sans: ["var(--font-google-sans)", ...defaultTheme.fontFamily.sans],
+				display: ["var(--font-google-sans)", ...defaultTheme.fontFamily.sans],
 				serif: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
 			},
 			backgroundImage: {

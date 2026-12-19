@@ -36,6 +36,253 @@
 	}
 }
 
+/* ─── Sci-Fi Title Zoom-Out (100% GPU compositor: transform + opacity only) ─── */
+@keyframes scifi-title-zoom {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 18px, 0) scale(1.3);
+	}
+	18% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+}
+
+@keyframes scifi-char-emerge {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 10px, 0) scale(1.08);
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+}
+
+@keyframes scifi-subtitle-rise {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 14px, 0);
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+.scifi-title-zoom {
+	animation: scifi-title-zoom 2.8s cubic-bezier(0.2, 0.72, 0.28, 1) forwards;
+	will-change: transform, opacity;
+}
+
+.scifi-char {
+	display: inline-block;
+	opacity: 0;
+	animation: scifi-char-emerge 1.5s cubic-bezier(0.2, 0.75, 0.3, 1) forwards;
+}
+
+.scifi-subtitle-rise {
+	opacity: 0;
+	animation: scifi-subtitle-rise 1.25s cubic-bezier(0.2, 0.75, 0.3, 1) 1.05s
+		forwards;
+	will-change: transform, opacity;
+}
+
+/* ─── Subtle Orbital Float (desktop only, zero mobile compositor churn) ─── */
+@keyframes planet-float-a {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(4px, -7px, 0);
+	}
+}
+
+@keyframes planet-float-b {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(-5px, 6px, 0);
+	}
+}
+
+@media (min-width: 640px) {
+	.planet-float-a {
+		animation: planet-float-a 18s ease-in-out infinite;
+	}
+
+	.planet-float-b {
+		animation: planet-float-b 21s ease-in-out infinite;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scifi-title-zoom,
+	.scifi-char,
+	.scifi-subtitle-rise,
+	.planet-float-a,
+	.planet-float-b {
+		animation: none;
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* ─── Scroll-Driven Camera Dolly (0ms startup, zero React hydration wait) ─── */
+.scroll-orb {
+	--tx: var(--tx-d, 0vw);
+	--ty: var(--ty-d, 0lvh);
+	--sd: var(--sd-d, 0.5);
+	--fs: var(--fs-d, 0.55);
+	--fe: var(--fe-d, 1.15);
+	--op-mid: var(--op-mid-d, var(--op, 1));
+	--op-end: var(--op-end-d, 0.2);
+	transform: translate3d(
+			calc(var(--sp, 0) * var(--tx)),
+			calc(var(--sp, 0) * var(--ty)),
+			0
+		)
+		scale(calc(1 + var(--sp, 0) * var(--sd)));
+	opacity: clamp(
+		0,
+		calc(
+			var(--op, 1) *
+				(1 - max(0, (var(--sp, 0) - var(--fs)) / (var(--fe) - var(--fs))))
+		),
+		1
+	);
+}
+
+.scroll-stars {
+	transform: translate3d(0, calc(var(--sp, 0) * -42px), 0)
+		scale(calc(1 + var(--sp, 0) * 0.1));
+}
+
+.scroll-wash {
+	opacity: calc(0.42 + var(--sp, 0) * 0.58);
+	transform: translate3d(0, calc((1 - var(--sp, 0)) * 18%), 0);
+}
+
+.scroll-hero-zoom {
+	transform: translate3d(0, calc(var(--sp, 0) * -20lvh), 0)
+		scale(calc(1 + var(--sp, 0) * 0.14));
+	opacity: clamp(0, calc(1 - max(0, (var(--sp, 0) - 0.12) / 0.62)), 1);
+}
+
+@media (max-width: 639px) {
+	.scroll-orb {
+		--tx: var(--tx-m, var(--tx-d, 0vw));
+		--ty: var(--ty-m, var(--ty-d, 0lvh));
+		--sd: var(--sd-m, var(--sd-d, 0.4));
+		--fs: var(--fs-m, var(--fs-d, 0.35));
+		--fe: var(--fe-m, var(--fe-d, 0.9));
+		--op-mid: var(--op-mid-m, var(--op-mid-d, var(--op, 1)));
+		--op-end: var(--op-end-m, 0);
+	}
+}
+
+@supports (animation-timeline: scroll()) {
+	@keyframes genie-orb-scroll {
+		0% {
+			transform: translate3d(0, 0, 0) scale(1);
+			opacity: var(--op, 1);
+		}
+		55% {
+			opacity: var(--op-mid, var(--op, 1));
+		}
+		100% {
+			transform: translate3d(var(--tx), var(--ty), 0)
+				scale(calc(1 + var(--sd)));
+			opacity: var(--op-end, 0);
+		}
+	}
+
+	@keyframes genie-stars-scroll {
+		0% {
+			transform: translate3d(0, 0, 0) scale(1);
+		}
+		100% {
+			transform: translate3d(0, -42px, 0) scale(1.1);
+		}
+	}
+
+	@keyframes genie-wash-scroll {
+		0% {
+			opacity: 0.42;
+			transform: translate3d(0, 18%, 0);
+		}
+		100% {
+			opacity: 1;
+			transform: translate3d(0, 0%, 0);
+		}
+	}
+
+	@keyframes genie-hero-scroll {
+		0% {
+			transform: translate3d(0, 0, 0) scale(1);
+			opacity: 1;
+		}
+		16% {
+			opacity: 1;
+		}
+		76% {
+			opacity: 0;
+		}
+		100% {
+			transform: translate3d(0, -20lvh, 0) scale(1.14);
+			opacity: 0;
+		}
+	}
+
+	.scroll-orb {
+		animation: genie-orb-scroll linear both;
+		animation-timeline: scroll(root);
+	}
+
+	.scroll-stars {
+		animation: genie-stars-scroll linear both;
+		animation-timeline: scroll(root);
+	}
+
+	.scroll-wash {
+		animation: genie-wash-scroll linear both;
+		animation-timeline: scroll(root);
+	}
+
+	.scroll-hero-zoom {
+		animation: genie-hero-scroll linear both;
+		animation-timeline: scroll(root);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scroll-orb,
+	.scroll-stars,
+	.scroll-wash,
+	.scroll-hero-zoom {
+		animation: none !important;
+		transform: none !important;
+	}
+
+	.scroll-orb {
+		opacity: var(--op, 1) !important;
+	}
+
+	.scroll-wash {
+		opacity: 0.42 !important;
+	}
+
+	.scroll-hero-zoom {
+		opacity: 1 !important;
+	}
+}
+
 /* ─── Premium Photography Aesthetics ─── */
 
 /* Cinematic Darkroom Lightbox (No heavy GPU blurs!) */
@@ -58,7 +305,7 @@
 }
 
 .yarl__counter_container {
-	font-family: var(--font-inter), ui-monospace, monospace;
+	font-family: var(--font-google-sans), ui-monospace, monospace;
 	font-size: 11px;
 	letter-spacing: 0.15em;
 	color: rgba(255, 255, 255, 0.6) !important;
