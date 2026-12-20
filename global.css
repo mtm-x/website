@@ -122,15 +122,69 @@
 	}
 }
 
+/* ─── Pure-CSS Shooting Stars (zero JS timer, subtle diagonal glint) ─── */
+@keyframes shooting-star-streak {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.35);
+	}
+	1.5% {
+		opacity: 0.85;
+	}
+	7.5% {
+		opacity: 0;
+		transform: translate3d(-46vw, 29vh, 0) rotate(-32deg) scaleX(1.15);
+	}
+	100% {
+		opacity: 0;
+		transform: translate3d(-46vw, 29vh, 0) rotate(-32deg) scaleX(1.15);
+	}
+}
+
+.shooting-star {
+	position: absolute;
+	top: 12%;
+	left: 78%;
+	width: 130px;
+	height: 1px;
+	border-radius: 999px;
+	background: linear-gradient(
+		90deg,
+		rgba(244, 244, 242, 0) 0%,
+		rgba(214, 226, 255, 0.52) 55%,
+		rgba(255, 248, 232, 0.95) 100%
+	);
+	box-shadow: 0 0 8px rgba(214, 226, 255, 0.35);
+	opacity: 0;
+	pointer-events: none;
+	transform-origin: right center;
+	animation: shooting-star-streak 13s cubic-bezier(0.22, 0.61, 0.36, 1) 2.5s
+		infinite;
+	will-change: transform, opacity;
+}
+
+.shooting-star--b {
+	top: 30%;
+	left: 92%;
+	width: 96px;
+	animation-duration: 19s;
+	animation-delay: 9s;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.scifi-title-zoom,
 	.scifi-char,
 	.scifi-subtitle-rise,
 	.planet-float-a,
-	.planet-float-b {
+	.planet-float-b,
+	.shooting-star {
 		animation: none;
 		opacity: 1;
 		transform: none;
+	}
+
+	.shooting-star {
+		display: none;
 	}
 }
 

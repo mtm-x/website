@@ -229,17 +229,44 @@ export default async function Home() {
 				</section>
 			</main>
 
-			<footer className="relative z-10 bg-transparent">
-				<div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/10 px-6 py-7 sm:flex-row sm:px-8">
-					<p className="text-xs text-[#8a8a95]">
-						© {new Date().getFullYear()} Thamaraimanalan M
+			<footer className="relative z-10 overflow-hidden bg-transparent">
+				<div className="mx-auto max-w-6xl px-6 sm:px-8">
+					<div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 sm:flex-row">
+						<p className="text-xs text-[#8a8a95]">
+							© {new Date().getFullYear()} Thamaraimanalan M
+						</p>
+						<div className="flex items-center gap-6">
+							<a
+								href="https://thamarai.me"
+								target="_blank"
+								rel="noreferrer"
+								className="group inline-flex min-h-[44px] items-center gap-1 rounded-sm text-xs text-[#9c9ca6] transition-colors duration-150 hover:text-[#f4f4f2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a23a] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+							>
+								<span>thamarai.me</span>
+								<ArrowUpRight
+									className="h-3 w-3 text-[#7d7d88] transition-[transform,color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#e8a23a]"
+									strokeWidth={1.5}
+									aria-hidden="true"
+								/>
+							</a>
+							<a
+								href="#top"
+								className="inline-flex min-h-[44px] items-center rounded-sm text-xs text-[#9c9ca6] transition-colors duration-150 hover:text-[#f4f4f2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a23a] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+							>
+								Back to top ↑
+							</a>
+						</div>
+					</div>
+				</div>
+
+				{/* Oversized editorial wordmark anchored across the bottom horizon */}
+				<div
+					aria-hidden="true"
+					className="pointer-events-none select-none overflow-hidden px-2 pt-8 text-center sm:pt-12"
+				>
+					<p className="bg-gradient-to-b from-[#f4f4f2]/35 via-[#c4d2ff]/18 to-[#1c286c]/5 bg-clip-text font-serif italic font-normal leading-[0.88] tracking-[-0.04em] text-transparent text-[clamp(4.6rem,23.5vw,21rem)] -mb-[0.12em]">
+						thamarai
 					</p>
-					<a
-						href="#top"
-						className="inline-flex min-h-[44px] items-center rounded-sm text-xs text-[#9c9ca6] transition-colors duration-150 hover:text-[#f4f4f2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8a23a] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-					>
-						Back to top ↑
-					</a>
 				</div>
 			</footer>
 		</div>

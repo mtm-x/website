@@ -493,6 +493,10 @@ export default function SpacePlanets() {
 				</div>
 			</div>
 
+			{/* Subtle pure-CSS diagonal shooting stars behind planets/content */}
+			<div className="shooting-star z-[2]" />
+			<div className="shooting-star shooting-star--b z-[2]" />
+
 			{/* Subtle bottom midnight-indigo atmospheric wash rising on scroll */}
 			<div
 				style={{
