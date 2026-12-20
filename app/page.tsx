@@ -229,7 +229,7 @@ export default async function Home() {
 				</section>
 			</main>
 
-			<footer className="relative z-10 overflow-hidden bg-transparent">
+			<footer className="site-footer relative z-10 overflow-hidden bg-transparent">
 				<div className="mx-auto max-w-6xl px-6 sm:px-8">
 					<div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 sm:flex-row">
 						<p className="text-xs text-[#8a8a95]">
@@ -262,9 +262,9 @@ export default async function Home() {
 				{/* Oversized editorial wordmark anchored across the bottom horizon */}
 				<div
 					aria-hidden="true"
-					className="pointer-events-none select-none overflow-hidden px-2 pt-8 text-center sm:pt-12"
+					className="footer-wordmark-wrap pointer-events-none select-none overflow-hidden px-2 pt-8 text-center sm:pt-12"
 				>
-					<p className="bg-gradient-to-b from-[#f4f4f2]/35 via-[#c4d2ff]/18 to-[#1c286c]/5 bg-clip-text font-serif italic font-normal leading-[0.88] tracking-[-0.04em] text-transparent text-[clamp(4.6rem,23.5vw,21rem)] -mb-[0.12em]">
+					<p className="footer-wordmark bg-gradient-to-b from-[#f4f4f2]/35 via-[#c4d2ff]/18 to-[#1c286c]/5 bg-clip-text font-serif italic font-normal leading-[0.88] tracking-[-0.04em] text-transparent text-[clamp(4.6rem,23.5vw,21rem)] -mb-[0.12em]">
 						thamarai
 					</p>
 				</div>

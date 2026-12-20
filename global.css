@@ -177,7 +177,8 @@
 	.scifi-subtitle-rise,
 	.planet-float-a,
 	.planet-float-b,
-	.shooting-star {
+	.shooting-star,
+	.footer-wordmark {
 		animation: none;
 		opacity: 1;
 		transform: none;
@@ -185,6 +186,38 @@
 
 	.shooting-star {
 		display: none;
+	}
+}
+
+@supports (animation-timeline: view()) {
+	.footer-wordmark-wrap {
+		--footer-wordmark-y: 58%;
+		view-timeline-name: --portfolio-footer-reveal;
+		view-timeline-axis: block;
+	}
+
+	@media (max-width: 767px) {
+		.footer-wordmark-wrap {
+			--footer-wordmark-y: 42%;
+		}
+	}
+
+	@keyframes portfolio-footer-wordmark-rise {
+		from {
+			opacity: 0.08;
+			transform: translate3d(0, var(--footer-wordmark-y, 58%), 0);
+		}
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	.footer-wordmark {
+		animation: portfolio-footer-wordmark-rise linear both;
+		animation-range: entry 0% entry 100%;
+		animation-timeline: --portfolio-footer-reveal;
+		will-change: transform, opacity;
 	}
 }
 
